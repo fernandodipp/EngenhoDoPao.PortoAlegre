@@ -77,20 +77,43 @@
     });
   }
 
+  /* --- dias fechados: domingos e feriados --- */
+  // feriados nacionais, o 20/09 (RS) e os de Porto Alegre; datas móveis saem da Páscoa
+  var ehFechado = function (d) { // d: Date em UTC, só o dia importa
+    var a = d.getUTCFullYear();
+    var g = a % 19, c = Math.floor(a / 100), k = a % 100;
+    var h = (19 * g + c - Math.floor(c / 4) - Math.floor((c - Math.floor((c + 8) / 25) + 1) / 3) + 15) % 30;
+    var l = (32 + 2 * (c % 4) + 2 * Math.floor(k / 4) - h - k % 4) % 7;
+    var m = Math.floor((g + 11 * h + 22 * l) / 451);
+    var n = h + l - 7 * m + 114;
+    var pascoa = Date.UTC(a, Math.floor(n / 31) - 1, n % 31 + 1);
+    var aposPascoa = Math.round((d.getTime() - pascoa) / 864e5);
+    var diaMes = d.toISOString().slice(5, 10);
+    var fixos = ['01-01', '02-02', '04-21', '05-01', '09-07', '09-20', '10-12', '11-02', '11-15', '11-20', '12-25'];
+    return d.getUTCDay() === 0 || fixos.indexOf(diaMes) > -1 || aposPascoa === -2 || aposPascoa === 60;
+  };
+
   /* --- aberto agora / hoje --- */
   try {
     var p = {};
-    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    var dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    var hoje = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)));
+    var fechadoHoje = ehFechado(hoje);
+    var dia = fechadoHoje ? 0 : hoje.getUTCDay(); // feriado destaca a linha "Domingos e feriados"
     var min = Number(p.hour) * 60 + Number(p.minute);
     var abre = 7 * 60, fecha = 19 * 60 + 30;
-    var aberto = dia !== 0 && min >= abre && min < fecha;
+    var aberto = !fechadoHoje && min >= abre && min < fecha;
     var status = $('[data-status]');
     if (status) {
-      var texto = aberto ? 'Aberto agora'
-        : dia !== 0 && min < abre ? 'Abre hoje às 7h'
-        : dia === 6 || dia === 0 ? 'Abre segunda às 7h' : 'Abre amanhã às 7h';
+      var texto = 'Aberto agora';
+      if (!aberto && !fechadoHoje && min < abre) texto = 'Abre hoje às 7h';
+      else if (!aberto) {
+        var prox = new Date(hoje.getTime() + 864e5), passos = 1;
+        while (ehFechado(prox)) { prox = new Date(prox.getTime() + 864e5); passos++; }
+        var nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+        texto = 'Abre ' + (passos === 1 ? 'amanhã' : nomes[prox.getUTCDay()]) + ' às 7h';
+      }
       status.textContent = texto;
       status.classList.toggle('is-fechado', !aberto);
     }
@@ -112,17 +135,17 @@
     try {
       campoData.min = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
     } catch (e) {}
-    // domingo a padaria fecha: o calendário nativo não desativa dias da semana, então a validação recusa
+    // domingos e feriados a padaria fecha: o calendário nativo não desativa esses dias, então a validação recusa
     var erroData = document.getElementById('f-data-erro');
     var textoErroData = erroData ? erroData.textContent : '';
-    var conferirDomingo = function () {
+    var conferirDiaFechado = function () {
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(campoData.value);
-      var domingo = m && new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay() === 0;
-      campoData.setCustomValidity(domingo ? 'domingo' : '');
-      if (erroData) erroData.textContent = domingo ? 'Aos domingos a padaria fica fechada. Escolha de segunda a sábado.' : textoErroData;
+      var fechado = m && ehFechado(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
+      campoData.setCustomValidity(fechado ? 'fechado' : '');
+      if (erroData) erroData.textContent = fechado ? 'Aos domingos e feriados a padaria fica fechada. Escolha outro dia.' : textoErroData;
     };
-    campoData.addEventListener('input', conferirDomingo);
-    campoData.addEventListener('change', conferirDomingo);
+    campoData.addEventListener('input', conferirDiaFechado);
+    campoData.addEventListener('change', conferirDiaFechado);
     // "2026-12-13" -> "sábado, 13/12/2026"
     var dataPorExtenso = function (iso) {
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -152,7 +175,7 @@
       });
     });
     form.addEventListener('submit', function (e) {
-      conferirDomingo();
+      conferirDiaFechado();
       var ruins = campos.filter(function (el) { return !verificar(el); });
       if (ruins.length) {
         e.preventDefault();

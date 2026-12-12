@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action https://wa.me https://api.whatsapp.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Engenho do Pão: padaria, confeitaria e café na Chácara das Pedras, Porto Alegre</title>
-<meta name="description" content="Padaria, confeitaria e café na Praça Lima Duarte. Salgados, tortas e cestas por encomenda pelo WhatsApp. Segunda a sábado, das 7h às 19h30.">
+<meta name="description" content="Padaria, confeitaria e café na Praça Lima Duarte. Salgados, tortas e cestas por encomenda pelo WhatsApp. Segunda a sábado, das 7h às 19h30, exceto feriados.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Engenho do Pão: padaria e café na Chácara das Pedras">
@@ -20,6 +20,10 @@
 <link rel="preload" href="assets/img/balcao-vitrine-2000.webp" as="image" imagesrcset="assets/img/balcao-vitrine-800.webp 800w, assets/img/balcao-vitrine-1200.webp 1200w, assets/img/balcao-vitrine-2000.webp 2000w" imagesizes="(max-width: 860px) 200vw, 100vw">
 <link rel="stylesheet" href="css/fontes.css">
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="preload" href="assets/img/abertura-trigo.webp" as="image">
+<link rel="preload" href="assets/img/abertura-e.webp" as="image">
+<link rel="preload" href="assets/img/abertura-nome.webp" as="image">
+<script src="js/abertura.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,6 +52,19 @@
 </script>
 </head>
 <body>
+<div class="abertura" aria-hidden="true">
+  <svg viewBox="0 0 1600 1049" focusable="false">
+    <mask id="mascara-e" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1049">
+      <path class="abertura__traco" pathLength="1" fill="none" stroke="#fff" stroke-width="130" stroke-linecap="round" stroke-linejoin="round" d="M490 190C525 245 640 255 660 180C680 90 570 45 440 50C300 55 215 110 225 200C235 270 330 280 345 325C340 365 230 365 160 410C70 465 35 550 42 650C55 790 190 875 340 880C520 885 680 750 730 500"/>
+    </mask>
+    <mask id="mascara-nome" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1049">
+      <rect class="abertura__cortina" x="740" y="460" width="860" height="589" fill="#fff"/>
+    </mask>
+    <image class="abertura__trigo" href="assets/img/abertura-trigo.webp" width="1600" height="1049"/>
+    <image href="assets/img/abertura-e.webp" width="1600" height="1049" mask="url(#mascara-e)"/>
+    <image href="assets/img/abertura-nome.webp" width="1600" height="1049" mask="url(#mascara-nome)"/>
+  </svg>
+</div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" data-topo>
@@ -94,8 +111,8 @@
   <div class="faixa-envolta" data-faixa>
   <div class="faixa" aria-hidden="true">
     <div class="faixa__trilho">
-      <div class="faixa__grupo"><span>Proporcionando doces momentos</span><span>Doguinho</span><span>Sonho de chocolate</span><span>Tortas inteiras</span><span>Coffee break</span><span>Cestas de Natal</span></div>
-      <div class="faixa__grupo"><span>Proporcionando doces momentos</span><span>Doguinho</span><span>Sonho de chocolate</span><span>Tortas inteiras</span><span>Coffee break</span><span>Cestas de Natal</span></div>
+      <div class="faixa__grupo"><span>Proporcionando doces momentos</span><span>O melhor doguinho da cidade</span><span>Sonho</span><span>Tortas</span><span>Coffee break</span><span>Cestas de Natal</span></div>
+      <div class="faixa__grupo"><span>Proporcionando doces momentos</span><span>O melhor doguinho da cidade</span><span>Sonho</span><span>Tortas</span><span>Coffee break</span><span>Cestas de Natal</span></div>
     </div>
   </div>
   <button class="faixa-pausa" type="button" aria-pressed="false" hidden data-faixa-pausa><svg class="icone-pausar" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icone-tocar" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z" fill="currentColor"/></svg>Pausar faixa</button>
@@ -109,7 +126,7 @@
           <p class="rotulo">No balcão todo dia</p>
           <h2 id="balcao-titulo">Salgados, doces e café <span class="destaque">feitos para o dia a dia</span></h2>
         </div>
-        <p data-revelar>Os nomes do jeito que os clientes pedem: doguinho, sonho, tortinha. O que sai do forno aparece primeiro no Instagram.</p>
+        <p data-revelar>Os nomes do jeito que os clientes pedem: doguinho, sonho, tortelete. O que sai do forno aparece primeiro no Instagram.</p>
       </div>
       <div class="balcao__grade">
         <div class="cardapio">
@@ -117,29 +134,33 @@
             <h3>Salgados</h3>
             <ul>
               <li><strong>Doguinho</strong><span>Pão macio com salsicha. Também no <a href="https://www.ifood.com.br/delivery/porto-alegre-rs/engenho-do-pao--padaria-e-confeitaria-chacara-das-pedras/f6572823-b3c3-4ece-9aeb-454c06186294" target="_blank" rel="noopener" data-evento="clique-ifood">iFood</a>.</span></li>
-              <li><strong>Pastel de forno</strong><span>Recheio de palmito</span></li>
-              <li><strong>Empada</strong><span>Recheio de palmito</span></li>
-              <li><strong>Mini-sanduíche</strong><span>Em bandejas para festas</span></li>
+              <li><strong>Pastelzinho assado</strong><span>Frango, presunto e queijo, carne ou palmito</span></li>
+              <li><strong>Empada</strong><span>Frango ou palmito</span></li>
+              <li><strong>Mini hambúrguer</strong></li>
+              <li><strong>Salgadinhos</strong><span>Croquete com requeijão, coxinha, risoles de frango, risoles de carne ou bolinha de queijo</span></li>
+              <li><strong>Torta fria</strong><span>Frango, legumes, presunto e queijo ou atum</span></li>
+              <li><strong>Croissant</strong></li>
             </ul>
           </div>
           <div>
             <h3>Doces e café</h3>
             <ul>
-              <li><strong>Bolo de brigadeiro</strong><span>Recheado</span></li>
-              <li><strong>Sonho</strong><span>Recheio de chocolate</span></li>
-              <li><strong>Tortinhas</strong><span>Merengue, chocolate com cereja, maçã</span></li>
+              <li><strong>Bolos</strong><span>Laranja, churros, cenoura com brigadeiro, chocolate e outros sabores</span></li>
+              <li><strong>Sonhos</strong><span>Doce de leite e creme</span></li>
+              <li><strong>Torteletes</strong><span>Limão, maçã ou brigadeiro com cereja</span></li>
               <li><strong>Café e cappuccino</strong><span>Para tomar na mesa</span></li>
             </ul>
           </div>
         </div>
         <div>
           <div class="mosaico">
-            <a class="m1 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/doguinhos-1080.webp" srcset="assets/img/doguinhos-600.webp 600w, assets/img/doguinhos-1080.webp 1080w" sizes="(max-width: 960px) 92vw, 460px" alt="Doguinhos recém-assados sobre uma tábua de madeira, com mais doguinhos num prato ao fundo" width="1080" height="1350" loading="lazy" style="object-position: 50% 62%"><span class="chip">Doguinho</span></span></a>
-            <a class="m2 elevavel" href="https://www.instagram.com/padariaengenhodopao/p/DfpqYUfgBZv/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/sonho-cafe-640.webp" alt="Sonho recheado de chocolate num pires, com cappuccino ao fundo" width="512" height="640" loading="lazy"><span class="chip">Sonho</span></span></a>
-            <a class="m3 elevavel" href="https://www.instagram.com/padariaengenhodopao/p/DfnFeLRD442/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/tortinhas-640.webp" alt="Tortinhas de merengue, de chocolate com cereja e de maçã sobre a vitrine" width="512" height="640" loading="lazy"><span class="chip">Tortinhas</span></span></a>
-            <a class="m4 elevavel" href="https://www.instagram.com/padariaengenhodopao/p/Dfknb6WCvOl/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/salgados-640.webp" alt="Pastéis de forno com gergelim e bolinhos empanados em tigelas" width="512" height="640" loading="lazy" style="object-position: 50% 40%"><span class="chip">Pastel de forno</span></span></a>
-            <a class="m5 elevavel" href="https://www.instagram.com/padariaengenhodopao/p/DfhtzoFE34D/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/donuts-640.webp" alt="Donuts cobertos de chocolate com granulado colorido" width="512" height="640" loading="lazy"><span class="chip">Donut</span></span></a>
-            <a class="m6 elevavel" href="https://www.instagram.com/padariaengenhodopao/reel/CwhvqDBLf2D/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/doguinhos-minis-640.webp" alt="Doguinhos e mini-sanduíches com bandeirinhas da casa numa tábua" width="360" height="640" loading="lazy"><span class="chip">Mini-sanduíche</span></span></a>
+            <a class="m1 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/doguinho-casa-1080.webp" srcset="assets/img/doguinho-casa-600.webp 600w, assets/img/doguinho-casa-1080.webp 1080w" sizes="(max-width: 960px) 92vw, 460px" alt="Doguinhos recém-assados empilhados numa tábua de madeira, com café em camadas ao fundo" width="1080" height="1318" loading="lazy" style="object-position: 50% 65%"><span class="chip">Doguinho</span></span></a>
+            <a class="m2 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/salgadinhos-cafe-640.webp" alt="Duas tigelas de salgadinhos fritos ao lado de uma xícara de café" width="640" height="853" loading="lazy" style="object-position: 50% 70%"><span class="chip">Salgadinhos</span></span></a>
+            <a class="m3 elevavel" href="https://www.instagram.com/padariaengenhodopao/p/DfnFeLRD442/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/tortinhas-640.webp" alt="Torteletes de merengue, de chocolate com cereja e de maçã sobre a vitrine" width="512" height="640" loading="lazy"><span class="chip">Torteletes</span></span></a>
+            <a class="m4 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/pastelzinho-640.webp" alt="Pastelzinhos assados com gergelim em volta de salgadinhos, com pães de queijo ao fundo" width="640" height="755" loading="lazy" style="object-position: 50% 100%"><span class="chip">Pastelzinho assado</span></span></a>
+            <a class="m5 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/mini-hamburguer-640.webp" alt="Mini hambúrgueres com alface, tomate e cereja no topo" width="640" height="476" loading="lazy"><span class="chip">Mini hambúrguer</span></span></a>
+            <a class="m6 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/bolo-cenoura-640.webp" alt="Bolo de cenoura com cobertura de brigadeiro sobre uma tábua" width="640" height="424" loading="lazy"><span class="chip">Cenoura com brigadeiro</span></span></a>
+            <a class="m7 elevavel" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener"><span class="sombra"></span><span class="foto"><img src="assets/img/bolo-laranja-1200.webp" srcset="assets/img/bolo-laranja-640.webp 640w, assets/img/bolo-laranja-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 700px" alt="Bolo de laranja fatiado, com um copo de suco e caixas de biscoitos da padaria" width="1200" height="794" loading="lazy" style="object-position: 40% 70%"><span class="chip">Bolo de laranja</span></span></a>
           </div>
           <div class="balcao__insta"><a class="link-seta" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener">Ver as novidades no Instagram <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
@@ -219,7 +240,7 @@
           <p class="rotulo">Por encomenda</p>
           <h2 id="encomendas-titulo">Sua festa com <span class="destaque">sabor de padaria</span></h2>
         </div>
-        <p data-revelar>Tortas inteiras, bandejas de salgados e cestas para presentear. Você escolhe, manda pelo WhatsApp e retira no balcão.</p>
+        <p data-revelar>Tortas, bandejas de salgados e cestas para presentear. Você escolhe, manda pelo WhatsApp e retira no balcão.</p>
       </div>
 
       <div class="cartoes">
@@ -228,18 +249,18 @@
           <div class="cartao__foto"><img src="assets/img/tortas-700.webp" srcset="assets/img/tortas-700.webp 700w, assets/img/tortas-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 400px" alt="Torta com chantilly, calda de chocolate e morangos, ao lado de uma torta com calda de caramelo" width="1200" height="795" loading="lazy"></div>
           <div class="cartao__corpo">
             <p class="rotulo">Confeitaria</p>
-            <h3>Tortas e bolos inteiros</h3>
+            <h3>Tortas e bolos</h3>
             <p>Para aniversário e reunião de família. Sabor, tamanho e data você combina com a gente.</p>
             <a class="link-seta" href="#pedido" data-tipo="Tortas e bolos">Encomendar torta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
         <article class="cartao elevavel">
           <span class="sombra"></span>
-          <div class="cartao__foto"><img src="assets/img/bandejas-salgados-700.webp" srcset="assets/img/bandejas-salgados-700.webp 700w, assets/img/bandejas-salgados-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 400px" alt="Bandejas com mini-pizzas, folhados com chocolate, doguinhos e mini-sanduíches" width="1200" height="1500" loading="lazy" style="object-position: 50% 40%"></div>
+          <div class="cartao__foto"><img src="assets/img/salgadinhos-bandeja-700.webp" srcset="assets/img/salgadinhos-bandeja-700.webp 700w, assets/img/salgadinhos-bandeja-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 400px" alt="Bandeja redonda com salgadinhos fritos em forminhas de papel" width="1200" height="800" loading="lazy"></div>
           <div class="cartao__corpo">
             <p class="rotulo">Festas e empresas</p>
             <h3>Salgados e coffee break</h3>
-            <p>Bandejas de doguinhos, mini-pizzas, folhados e mini-sanduíches. Diga quantas pessoas e a gente monta.</p>
+            <p>Bandejas de salgadinhos, doguinhos, pastelzinhos e mini hambúrgueres. Diga quantas pessoas e a gente monta.</p>
             <a class="link-seta" href="#pedido" data-tipo="Salgados e coffee break">Encomendar salgados <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
@@ -338,7 +359,7 @@
             <h3>Horários</h3>
             <dl class="horas" data-horas>
               <dt data-dias="1,2,3,4,5,6">Segunda a sábado</dt><dd>7h às 19h30</dd>
-              <dt data-dias="0">Domingo</dt><dd>Fechado</dd>
+              <dt data-dias="0">Domingos e feriados</dt><dd>Fechado</dd>
             </dl>
           </div>
           <div class="info__extra">
@@ -352,7 +373,7 @@
         </div>
       </div>
       <div class="camadas">
-        <div class="foto"><img src="assets/img/vitrine-doces-1200.webp" srcset="assets/img/vitrine-doces-700.webp 700w, assets/img/vitrine-doces-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 460px" alt="Vitrine iluminada com prateleiras de doces em copinhos, mousses e tortinhas" width="1200" height="795" loading="lazy" style="object-position: 40% 50%"></div>
+        <div class="foto"><img src="assets/img/vitrine-doces-1200.webp" srcset="assets/img/vitrine-doces-700.webp 700w, assets/img/vitrine-doces-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 460px" alt="Vitrine iluminada com prateleiras de doces em copinhos, mousses e torteletes" width="1200" height="795" loading="lazy" style="object-position: 40% 50%"></div>
         <div class="foto foto--mini"><img src="assets/img/adega-700.webp" alt="Estante iluminada da loja com espumantes, vinhos e canecas" width="700" height="875" loading="lazy"></div>
       </div>
     </div>
@@ -370,7 +391,7 @@
         <a class="marca" href="#conteudo"><img src="assets/img/logo-96.webp" alt="" width="44" height="44">Engenho do Pão</a>
         <p class="rodape__lede">Padaria, confeitaria e café na Chácara das Pedras, Porto Alegre. Proporcionando doces momentos.</p>
       </div>
-      <div><h3>Visita</h3><ul><li><a href="https://maps.app.goo.gl/fJk6z934dsPBh3yDA" target="_blank" rel="noopener">Praça Lima Duarte, 39</a></li><li>Seg a sáb, 7h às 19h30</li></ul></div>
+      <div><h3>Visita</h3><ul><li><a href="https://maps.app.goo.gl/fJk6z934dsPBh3yDA" target="_blank" rel="noopener">Praça Lima Duarte, 39</a></li><li>Seg a sáb, 7h às 19h30</li><li>Domingos e feriados: fechado</li></ul></div>
       <div><h3>Contato</h3><ul><li><a href="tel:+555130191003">(51) 3019-1003</a></li><li><a href="https://wa.me/5551982091084" target="_blank" rel="noopener" data-evento="clique-whatsapp">WhatsApp</a></li><li><a aria-label="Instagram (perfil da padaria)" href="https://www.instagram.com/padariaengenhodopao/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.ifood.com.br/delivery/porto-alegre-rs/engenho-do-pao--padaria-e-confeitaria-chacara-das-pedras/f6572823-b3c3-4ece-9aeb-454c06186294" target="_blank" rel="noopener" data-evento="clique-ifood">iFood</a></li></ul></div>
       <div><h3>No site</h3><ul><li><a href="#balcao">Balcão</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#encomendas">Encomendas</a></li><li><a href="#visita">Visita</a></li></ul></div>
     </div>
