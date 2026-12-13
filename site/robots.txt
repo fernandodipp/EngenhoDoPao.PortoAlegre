@@ -1,4 +1,4 @@
-# Prévia: fora dos buscadores.
-# Na versão final, trocar por "Allow: /" e adicionar o Sitemap.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.engenhodopao.com.br/sitemap.xml

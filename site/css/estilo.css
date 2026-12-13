@@ -540,3 +540,15 @@ html.lenis { scroll-behavior: auto; }
 .depo-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
 @media (max-width: 960px) { .depo-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .depo--destaque { grid-column: 1 / -1; grid-row: auto; } }
 @media (max-width: 600px) { .depo-grade { grid-template-columns: 1fr; } }
+
+/* menu aberto: as duas linhas viram um X */
+.menu-botao path { transform-origin: 10px 10px; transition: transform var(--dur-media) var(--ease); }
+.menu-botao[aria-expanded="true"] path:first-child { transform: rotate(45deg) translateY(4px); }
+.menu-botao[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-4px); }
+
+/* toque: links soltos com pelo menos 44 px de altura no celular */
+@media (max-width: 860px) {
+  .info ul a, .rodape__colunas li a, .depo figcaption a { display: inline-block; padding-block: 12px; }
+  .info ul, .rodape__colunas ul { gap: 0; }
+  .pilula--link { min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; }
+}

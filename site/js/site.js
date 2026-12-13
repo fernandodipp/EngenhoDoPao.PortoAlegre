@@ -157,7 +157,7 @@
     var verificar = function (el) {
       var erro = el.getAttribute('aria-describedby') && document.getElementById(el.getAttribute('aria-describedby'));
       // nome só com espaços não vale (Q-07): o texto é conferido já sem os espaços das pontas
-      if (el.required && el.type === 'text') el.setCustomValidity(el.value.trim() ? '' : 'vazio');
+      if (el.required && el.getAttribute('type') === 'text') el.setCustomValidity(el.value.trim() ? '' : 'vazio');
       var ok = el.checkValidity();
       if (ok) { el.removeAttribute('aria-invalid'); if (erro) erro.hidden = true; }
       else { el.setAttribute('aria-invalid', 'true'); if (erro) erro.hidden = false; }
