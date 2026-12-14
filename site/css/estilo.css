@@ -243,28 +243,22 @@ a { color: inherit; }
   .rolar-dica { display: none; }
 }
 
-/* ---------- Abertura: o logo se monta (trigo, "E", nome) e revela o site ----------
-   Toda em CSS: some sozinha mesmo sem JavaScript. js/abertura.js só pula (toque, tecla)
-   e evita repetir na mesma visita. Quem pede menos movimento não vê. */
+/* ---------- Abertura: cinco momentos da padaria e o logo, depois revela o site ----------
+   O desenho é em canvas (js/preloader.js). js/abertura.js liga a abertura, pula com
+   toque ou tecla e evita repetir na mesma visita. A saída é em CSS: some mesmo se o
+   desenho falhar. Sem JavaScript ou com menos movimento, não aparece. */
 .abertura { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--creme); animation: abertura-sai .5s ease 2.8s forwards; }
-  .abertura svg { width: min(80vw, 440px); height: auto; }
-  .abertura__trigo { transform-origin: 495px 882px; animation: abertura-cresce .9s var(--ease) both; }
-  .abertura__traco { stroke-dasharray: 1 2; animation: abertura-desenha 1.1s cubic-bezier(.45, 0, .3, 1) .65s both; }
-  .abertura__cortina { transform-origin: 740px 0; animation: abertura-escreve .8s cubic-bezier(.4, 0, .2, 1) 1.6s both; }
-  .sem-abertura .abertura { display: none; }
-}
-@keyframes abertura-cresce { from { transform: scale(0); } }
-@keyframes abertura-desenha { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
-@keyframes abertura-escreve { from { transform: scaleX(0); } }
+.com-abertura .abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #f4e9da; animation: abertura-sai .5s ease 4.5s forwards; }
+.abertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.abertura__pular { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); min-width: 88px; min-height: 44px; padding: 0 20px; border: 2px solid #fff9f0; border-radius: 999px; background: #5a3620; color: #fff9f0; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgb(46 27 16 / .28); }
+.com-abertura.sem-abertura .abertura { display: none; }
 @keyframes abertura-sai { to { opacity: 0; visibility: hidden; } }
 
 /* entrada do herói: uma vez, ao carregar */
 @media (prefers-reduced-motion: no-preference) {
   .heroi__foto img { animation: assentar 1.8s var(--ease) both; }
   .entra { animation: subir .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
-  html:not(.sem-abertura) .entra { animation-delay: calc(var(--i, 0) * 90ms + 2.85s); } /* espera a abertura sair */
+  html.com-abertura:not(.sem-abertura) .entra { animation-delay: calc(var(--i, 0) * 90ms + 4.55s); } /* espera a abertura sair */
   @keyframes assentar { from { transform: scale(1.08); opacity: .4; } to { transform: scale(1); opacity: 1; } }
   @keyframes subir { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
   /* profundidade por rolagem: a foto se afasta mais devagar que o texto */
