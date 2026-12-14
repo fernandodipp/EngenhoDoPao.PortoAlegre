@@ -133,7 +133,7 @@ const cenas=[
   sombra(205,546,200,14,.32);R(40,420,330,125,BR,8);R(40,428,330,14,'rgba(46,27,16,.22)');R(30,408,350,20,'#B9844A',8);for(let x=62;x<350;x+=74)R(x,444,54,80,'#6E4530',6);
   {const k=(1-mola(T-.1,12,6))*14;g.save();g.translate(0,k);P('M444 290h34l-4 46h-26z',WH);volume('M444 290h34l-4 46h-26z',444,478);R(440,284,42,9,BR,3);R(447,304,28,15,TE);E(461,320,10,'#F0BF98',8);g.restore()}}
 ];
-const N=cenas.length, dur=.68, D=N*dur+1.1, TR=.16;
+const N=cenas.length, dur=1, D=N*dur+1.5, TR=.16;
 const LOGO=new Image();LOGO.src='assets/img/abertura-logo.webp';
 const NOMES=['Coffee break','Anivers\u00e1rio','Casamento','Pausa para o caf\u00e9','O p\u00e3o de todo dia'];
 function legenda(i,a){g.save();g.globalAlpha=a;g.font='600 30px Georgia,serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(NOMES[i]).width+56;

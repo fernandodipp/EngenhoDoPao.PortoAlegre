@@ -8,7 +8,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.CanvasRenderingContext2D || !CanvasRenderingContext2D.prototype.roundRect) return pular();
   raiz.classList.add('com-abertura');
   var inicio = Date.now();
-  var pularSeAtiva = function () { if (Date.now() - inicio < 5000) pular(); };
+  var pularSeAtiva = function () { if (Date.now() - inicio < 7000) pular(); };
   ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (tipo) {
     window.addEventListener(tipo, pularSeAtiva, { once: true, passive: true });
   });
