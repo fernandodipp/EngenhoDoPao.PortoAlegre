@@ -250,6 +250,7 @@ a { color: inherit; }
 .abertura { display: none; }
 .com-abertura .abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #f4e9da; animation: abertura-sai .5s ease 4.5s forwards; }
 .abertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.abertura__pular { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); min-width: 88px; min-height: 44px; padding: 0 20px; border: 2px solid #fff9f0; border-radius: 999px; background: #5a3620; color: #fff9f0; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgb(46 27 16 / .28); }
 .com-abertura.sem-abertura .abertura { display: none; }
 @keyframes abertura-sai { to { opacity: 0; visibility: hidden; } }
 
