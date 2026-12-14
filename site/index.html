@@ -20,9 +20,7 @@
 <link rel="preload" href="assets/img/balcao-vitrine-2000.webp" as="image" imagesrcset="assets/img/balcao-vitrine-800.webp 800w, assets/img/balcao-vitrine-1200.webp 1200w, assets/img/balcao-vitrine-2000.webp 2000w" imagesizes="(max-width: 860px) 200vw, 100vw">
 <link rel="stylesheet" href="css/fontes.css">
 <link rel="stylesheet" href="css/estilo.css">
-<link rel="preload" href="assets/img/abertura-trigo.webp" as="image">
-<link rel="preload" href="assets/img/abertura-e.webp" as="image">
-<link rel="preload" href="assets/img/abertura-nome.webp" as="image">
+<link rel="preload" href="assets/img/abertura-logo.webp" as="image">
 <script src="js/abertura.js"></script>
 <script type="application/ld+json">
 {
@@ -53,18 +51,9 @@
 </head>
 <body>
 <div class="abertura" aria-hidden="true">
-  <svg viewBox="0 0 1600 1049" focusable="false">
-    <mask id="mascara-e" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1049">
-      <path class="abertura__traco" pathLength="1" fill="none" stroke="#fff" stroke-width="130" stroke-linecap="round" stroke-linejoin="round" d="M490 190C525 245 640 255 660 180C680 90 570 45 440 50C300 55 215 110 225 200C235 270 330 280 345 325C340 365 230 365 160 410C70 465 35 550 42 650C55 790 190 875 340 880C520 885 680 750 730 500"/>
-    </mask>
-    <mask id="mascara-nome" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1049">
-      <rect class="abertura__cortina" x="740" y="460" width="860" height="589" fill="#fff"/>
-    </mask>
-    <image class="abertura__trigo" href="assets/img/abertura-trigo.webp" width="1600" height="1049"/>
-    <image href="assets/img/abertura-e.webp" width="1600" height="1049" mask="url(#mascara-e)"/>
-    <image href="assets/img/abertura-nome.webp" width="1600" height="1049" mask="url(#mascara-nome)"/>
-  </svg>
+  <canvas></canvas>
 </div>
+<script src="js/preloader.js"></script>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" data-topo>
