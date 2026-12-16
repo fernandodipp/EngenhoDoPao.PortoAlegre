@@ -244,13 +244,21 @@ a { color: inherit; }
 }
 
 /* ---------- Abertura: cinco momentos da padaria e o logo, depois revela o site ----------
-   O desenho é em canvas (js/preloader.js). js/abertura.js liga a abertura, pula com
-   toque ou tecla e evita repetir na mesma visita. A saída é em CSS: some mesmo se o
-   desenho falhar. Sem JavaScript ou com menos movimento, não aparece. */
+   O vídeo é ligado por js/preloader.js. js/abertura.js liga a abertura e pula com
+   toque ou tecla. A saída é em CSS: some mesmo se o vídeo falhar. Sem JavaScript ou
+   com menos movimento, não aparece. */
 .abertura { display: none; }
-.com-abertura .abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #f4e9da; animation: abertura-sai .5s ease 6.5s forwards; }
-.abertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #2e1b10; animation: abertura-sai .5s ease 6.5s forwards; }
+.abertura video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.abertura__nome { position: absolute; left: 50%; bottom: max(8%, env(safe-area-inset-bottom)); translate: -50% 0; padding: 12px 28px; border-radius: 999px; background: #5a3620; color: #fff9f0; font-size: 1.25rem; white-space: nowrap; opacity: 0; }
+.abertura__marca { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(#fffdf8 10%, #f3e4c8 75%); clip-path: circle(0); transition: clip-path .25s ease-out; }
+.abertura__marca img { width: min(78vw, 70vh, 470px); height: auto; }
+.abertura.fim .abertura__marca { clip-path: circle(150%); }
 .abertura__pular { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); min-width: 88px; min-height: 44px; padding: 0 20px; border: 2px solid #fff9f0; border-radius: 999px; background: #5a3620; color: #fff9f0; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgb(46 27 16 / .28); }
+@media (orientation: landscape) {
+  .abertura video { object-position: 50% 45%; }
+  .abertura__nome { left: max(32px, env(safe-area-inset-left)); bottom: 28px; translate: none; }
+}
 .com-abertura.sem-abertura .abertura { display: none; }
 @keyframes abertura-sai { to { opacity: 0; visibility: hidden; } }
 

@@ -5,7 +5,7 @@
   var raiz = document.documentElement;
   var pular = function () { raiz.classList.add('sem-abertura'); };
   // sem JavaScript, menos movimento ou navegador antigo: não há abertura
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.CanvasRenderingContext2D || !CanvasRenderingContext2D.prototype.roundRect) return pular();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return pular();
   raiz.classList.add('com-abertura');
   var inicio = Date.now();
   var pularSeAtiva = function () { if (Date.now() - inicio < 7000) pular(); };
