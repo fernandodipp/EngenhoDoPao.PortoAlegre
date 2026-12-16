@@ -8,6 +8,8 @@
   var NOMES = ['Coffee break', 'Aniversário', 'Casamento', 'Pausa para o café', 'O pão de todo dia'];
   var acabou = function () { return caixa.classList.contains('fim') || raiz.classList.contains('sem-abertura'); };
   var fim = function () { caixa.classList.add('fim'); video.pause(); };
+  // tocar em qualquer ponto pula; ouvir no próprio elemento é o que funciona no Safari
+  caixa.addEventListener('click', function () { raiz.classList.add('sem-abertura'); });
   var quadro = function () {
     if (acabou()) return video.pause();
     var t = video.currentTime;

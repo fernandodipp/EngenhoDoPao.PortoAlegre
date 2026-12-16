@@ -141,8 +141,10 @@
     var conferirDiaFechado = function () {
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(campoData.value);
       var fechado = m && ehFechado(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
-      campoData.setCustomValidity(fechado ? 'fechado' : '');
-      if (erroData) erroData.textContent = fechado ? 'Aos domingos e feriados a padaria fica fechada. Escolha outro dia.' : textoErroData;
+      // alguns navegadores não aplicam o "min" do campo: a data passada é conferida aqui também
+      var passada = m && campoData.min && campoData.value < campoData.min;
+      campoData.setCustomValidity(passada ? 'passada' : fechado ? 'fechado' : '');
+      if (erroData) erroData.textContent = passada ? 'Essa data já passou. Escolha outro dia.' : fechado ? 'Aos domingos e feriados a padaria fica fechada. Escolha outro dia.' : textoErroData;
     };
     campoData.addEventListener('input', conferirDiaFechado);
     campoData.addEventListener('change', conferirDiaFechado);
