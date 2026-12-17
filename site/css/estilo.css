@@ -182,6 +182,8 @@ a { color: inherit; }
     border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
   }
   .menu-botao svg { width: 20px; height: 20px; }
+  /* escuro desde sempre: o Chrome do iPhone não redesenhava a cor trocada na abertura do menu */
+  .topo nav, .topo nav a { color: var(--tinta); }
   /* menu aberto: topo opaco e sem desfoque (backdrop-filter prenderia o painel fixo dentro do topo) */
   .topo.is-aberto, .topo.is-aberto.is-solido {
     background: var(--creme); color: var(--tinta); box-shadow: 0 1px 0 var(--linha);
