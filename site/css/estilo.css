@@ -185,7 +185,7 @@ a { color: inherit; }
   /* menu aberto: topo opaco e sem desfoque (backdrop-filter prenderia o painel fixo dentro do topo) */
   .topo.is-aberto, .topo.is-aberto.is-solido {
     background: var(--creme); color: var(--tinta); box-shadow: 0 1px 0 var(--linha);
-    -webkit-backdrop-filter: none; backdrop-filter: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; transition: none;
   }
   .topo.is-aberto nav {
     display: block; position: absolute; top: 100%; left: 0; right: 0;
@@ -195,7 +195,7 @@ a { color: inherit; }
   }
   html.menu-aberto, html.menu-aberto body { overflow: hidden; }
   .topo.is-aberto nav ul { flex-direction: column; gap: 0; }
-  .topo.is-aberto nav a { display: block; padding: 1rem 0; font: 400 2rem/1.2 var(--fonte-titulo); border-bottom: 1px solid var(--linha); background: none; }
+  .topo.is-aberto nav a { display: block; padding: 1rem 0; font: 400 2rem/1.2 var(--fonte-titulo); border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); }
 }
 
 /* ---------- Herói ---------- */
