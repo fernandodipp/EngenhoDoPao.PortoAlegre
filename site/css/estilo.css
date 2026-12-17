@@ -294,7 +294,7 @@ a { color: inherit; }
 .faixa-envolta { position: relative; }
 .faixa-pausa {
   position: absolute; right: var(--gut); top: 50%; translate: 0 -50%; z-index: 1;
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1rem;
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
   border: 1px solid rgb(42 24 13 / .25); border-radius: 999px; background: var(--farinha); color: var(--tinta);
   font: 700 .875rem/1 var(--fonte-texto); cursor: pointer; box-shadow: var(--elev-1);
 }
