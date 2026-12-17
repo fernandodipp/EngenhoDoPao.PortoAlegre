@@ -22,7 +22,16 @@
 <link rel="preload" href="assets/fonts/playfair-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/balcao-vitrine-2000.webp" as="image" imagesrcset="assets/img/balcao-vitrine-800.webp 800w, assets/img/balcao-vitrine-1200.webp 1200w, assets/img/balcao-vitrine-2000.webp 2000w" imagesizes="(max-width: 860px) 200vw, 100vw">
 <link rel="stylesheet" href="css/fontes.css">
-<link rel="stylesheet" href="css/estilo.css?v=2">
+<link rel="stylesheet" href="css/estilo.css?v=4">
+<noscript><style>
+  .topo { background: var(--creme); color: var(--tinta); box-shadow: 0 1px 0 var(--linha); }
+  .menu-botao { display: none; }
+  @media (max-width: 860px) {
+    .topo__barra { flex-wrap: wrap; padding-block: .5rem; }
+    .topo nav { display: block; flex-basis: 100%; margin: 0; }
+    .topo nav ul { flex-wrap: wrap; gap: .25rem 1.25rem; }
+  }
+</style></noscript>
 <link rel="preload" href="assets/img/abertura-logo.webp" as="image">
 <script src="js/abertura.js"></script>
 <script type="application/ld+json">
@@ -284,10 +293,11 @@
           <p>Panetones e cestas de Natal já estão no balcão.</p>
         </div>
         <form class="form" action="https://wa.me/5551982091084" method="get" target="_blank" rel="noopener" novalidate data-whatsapp>
+          <noscript><p class="campo__erro">Este formulário precisa de JavaScript para montar a mensagem. Sem ele, escreva direto pelo WhatsApp, no link abaixo do botão.</p></noscript>
           <h3>Monte a sua encomenda</h3>
           <p>A mensagem abre pronta no WhatsApp da padaria.</p>
           <input type="hidden" name="text" value="Olá! Gostaria de fazer uma encomenda. (enviado pelo site)">
-          <fieldset class="campo opcoes" id="f-tipo" aria-describedby="f-tipo-erro">
+          <fieldset class="campo opcoes" id="f-tipo" data-erro="f-tipo-erro">
             <legend>O que deseja encomendar <span>(marque quantas opções quiser)</span></legend>
             <p class="opcoes__grupo">Bolos e tortas</p>
             <div class="opcoes__lista">
@@ -317,15 +327,15 @@
           </fieldset>
           <div class="form__linha">
             <div class="campo"><label for="f-data">Para qual data</label>
-              <input id="f-data" type="date" required aria-describedby="f-data-erro">
+              <input id="f-data" type="date" required data-erro="f-data-erro">
               <p class="campo__erro" id="f-data-erro" hidden>Por favor, escolha no calendário uma data disponível.</p></div>
           </div>
           <div class="form__linha">
             <div class="campo"><label for="f-pessoas">Para quantas pessoas</label>
-              <input id="f-pessoas" type="text" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,3}" maxlength="4" aria-describedby="f-pessoas-erro">
+              <input id="f-pessoas" type="text" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,3}" maxlength="4" data-erro="f-pessoas-erro">
               <p class="campo__erro" id="f-pessoas-erro" hidden>Por favor, informe apenas o número de pessoas, de 1 a 9999.</p></div>
             <div class="campo"><label for="f-nome">Seu nome</label>
-              <input id="f-nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="f-nome-erro">
+              <input id="f-nome" type="text" autocomplete="name" required maxlength="80" data-erro="f-nome-erro">
               <p class="campo__erro" id="f-nome-erro" hidden>Por favor, informe o nome para a encomenda.</p></div>
           </div>
           <div class="campo"><label for="f-obs">Detalhes <span style="font-weight:400">(opcional)</span></label>
@@ -412,8 +422,9 @@
       <div><h3>No site</h3><ul><li><a href="#balcao">Balcão</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#encomendas">Encomendas</a></li><li><a href="#visita">Visita</a></li></ul></div>
     </div>
     <p class="rodape__nome" aria-hidden="true">Engenho do Pão</p>
+    <p class="rodape__empresa"><mark class="pendente">[A preencher: razão social]</mark> · CNPJ <mark class="pendente">[A preencher: CNPJ]</mark> · <mark class="pendente">[A preencher: e-mail de contato]</mark><br>Praça Lima Duarte, 39, Chácara das Pedras, Porto Alegre – RS, 91330-380</p>
     <div class="rodape__legal">
-      <span>© 2026 Engenho do Pão · <a href="privacidade.html">Privacidade</a></span>
+      <span>© 2026 Engenho do Pão · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></span>
       <span>Fotos: Engenho do Pão</span>
     </div>
     <p class="credito-dev"><a href="https://www.weblacuna.com.br/" target="_blank" rel="noopener">Desenvolvido por WebLacuna Desenvolvimento de Sites</a></p>

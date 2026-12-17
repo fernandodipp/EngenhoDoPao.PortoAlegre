@@ -174,12 +174,13 @@
       return semana + ', ' + m[3] + '/' + m[2] + '/' + m[1];
     };
     var verificar = function (el) {
-      var erro = el.getAttribute('aria-describedby') && document.getElementById(el.getAttribute('aria-describedby'));
+      var erro = el.dataset.erro && document.getElementById(el.dataset.erro);
       // nome só com espaços não vale (Q-07): o texto é conferido já sem os espaços das pontas
       if (el.required && el.type === 'text') el.setCustomValidity(el.value.trim() ? '' : 'vazio');
       var ok = el.checkValidity();
-      if (ok) { el.removeAttribute('aria-invalid'); if (erro) erro.hidden = true; }
-      else { el.setAttribute('aria-invalid', 'true'); if (erro) erro.hidden = false; }
+      // o erro só é ligado ao campo quando aparece: assim o leitor de tela não o anuncia antes da hora
+      if (ok) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); if (erro) erro.hidden = true; }
+      else { el.setAttribute('aria-invalid', 'true'); if (erro) { el.setAttribute('aria-describedby', el.dataset.erro); erro.hidden = false; } }
       return ok;
     };
     campos.forEach(function (el) {
@@ -202,6 +203,7 @@
       var ok = marcadas().length > 0;
       if (ok) grupoTipo.removeAttribute('aria-invalid'); else grupoTipo.setAttribute('aria-invalid', 'true');
       erroTipo.hidden = ok;
+      if (ok) grupoTipo.removeAttribute('aria-describedby'); else grupoTipo.setAttribute('aria-describedby', 'f-tipo-erro');
       return ok;
     };
     grupoTipo.addEventListener('change', function () { if (grupoTipo.getAttribute('aria-invalid')) verificarTipo(); });

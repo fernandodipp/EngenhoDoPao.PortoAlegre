@@ -482,6 +482,9 @@ a { color: inherit; }
 .rodape__lede { color: var(--cafe-mudo); max-width: 32ch; margin-top: 1rem; }
 .rodape .marca img { box-shadow: none; }
 .rodape__nome { font: 400 clamp(3rem, 11.6vw, 10.5rem)/.85 var(--fonte-titulo); letter-spacing: -.04em; color: rgb(243 232 214 / .08); white-space: nowrap; margin: 0 0 1.5rem; user-select: none; }
+.rodape__empresa { font-size: .875rem; color: var(--cafe-mudo); margin-bottom: 1rem; }
+/* lembrete de dado que falta; sai antes da publicação oficial */
+.pendente { background: #ffe08a; color: #2a180d; padding: 0 .25em; border-radius: 3px; }
 .rodape__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .875rem; color: var(--cafe-mudo); }
 .rodape .rodape__legal a:not(.btn) { color: var(--cafe-mudo); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .rodape__colunas { grid-template-columns: 1fr 1fr; } .rodape__colunas > :first-child { grid-column: 1 / -1; } }
