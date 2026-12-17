@@ -415,6 +415,22 @@ a { color: inherit; }
 .campo :is(input, select, textarea):focus { outline: 3px solid var(--tinta); outline-offset: 2px; border-color: var(--tinta); box-shadow: inset 1px 2px 3px rgb(42 24 13 / .06), 0 0 0 4px rgb(229 165 10 / .25); }
 .campo [aria-invalid="true"] { border-color: #b42318; }
 .campo__erro { color: #b42318; font-size: .875rem; }
+/* opções de encomenda: várias podem ser marcadas */
+.opcoes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form__linha:has(> .campo:only-child) { grid-template-columns: 1fr; }
+.opcoes legend { padding: 0; font-size: .875rem; font-weight: 700; }
+.opcoes legend span { font-weight: 400; }
+.opcoes__grupo { margin-top: .5rem; font-size: .8125rem; color: var(--tinta-2); }
+.opcoes__lista { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opcoes__lista--outro { margin-top: .5rem; }
+.campo label.opcao { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border: 1px solid rgb(42 24 13 / .45); border-radius: 999px; background: #fff; font-weight: 400; cursor: pointer; }
+.campo .opcao input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; min-height: 0; opacity: 0; cursor: pointer; }
+.campo .opcao:has(input:checked) { background: var(--cafe); border-color: var(--cafe); color: var(--cafe-texto); }
+.campo .opcao:has(input:checked) span::before { content: "✓ "; }
+.campo .opcao:has(input:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.opcoes[aria-invalid="true"] .opcao { border-color: #b42318; }
+.form__conversa { color: var(--tinta-2); font-size: .9375rem; }
+.form__conversa a { display: inline-block; padding: .625rem 0; color: var(--tinta); font-weight: 700; text-underline-offset: 3px; }
 .form__rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .25rem; }
 .form__rodape small { color: var(--tinta-2); font-size: .875rem; }
 @media (max-width: 860px) { .pedido { grid-template-columns: 1fr; } .pedido__foto { min-height: 220px; } }

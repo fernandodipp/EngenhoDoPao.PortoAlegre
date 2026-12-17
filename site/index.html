@@ -236,7 +236,7 @@
           <p class="rotulo">Por encomenda</p>
           <h2 id="encomendas-titulo">Sua festa com <span class="destaque">sabor de padaria</span></h2>
         </div>
-        <p data-revelar>Tortas, bandejas de salgados e cestas para presentear. Você escolhe, manda pelo WhatsApp e retira no balcão.</p>
+        <p data-revelar>Tortas, bandejas de salgados e cestas para presentear. Escolha, envie pelo WhatsApp e retire no balcão.</p>
       </div>
 
       <div class="cartoes">
@@ -246,8 +246,8 @@
           <div class="cartao__corpo">
             <p class="rotulo">Confeitaria</p>
             <h3>Tortas e bolos</h3>
-            <p>Para aniversário e reunião de família. Sabor, tamanho e data você combina com a gente.</p>
-            <a class="link-seta" href="#pedido" data-tipo="Tortas e bolos">Encomendar torta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <p>Para aniversário e reunião de família. Sabor, tamanho e data, combinamos juntos.</p>
+            <a class="link-seta" href="#pedido" data-tipo="Torta doce">Encomendar torta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
         <article class="cartao elevavel">
@@ -256,8 +256,8 @@
           <div class="cartao__corpo">
             <p class="rotulo">Festas e empresas</p>
             <h3>Salgados e coffee break</h3>
-            <p>Bandejas de salgadinhos, doguinhos, pastelzinhos e mini hambúrgueres. Diga quantas pessoas e a gente monta.</p>
-            <a class="link-seta" href="#pedido" data-tipo="Salgados e coffee break">Encomendar salgados <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <p>Bandejas de salgadinhos, doguinhos, pastelzinhos e mini hambúrgueres. Conte para quantas pessoas será, e nós preparamos tudo.</p>
+            <a class="link-seta" href="#pedido" data-tipo="Salgadinhos para festa">Encomendar salgados <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
         <article class="cartao elevavel">
@@ -267,15 +267,15 @@
             <p class="rotulo">Presentes</p>
             <h3>Cestas e datas especiais</h3>
             <p>Cestas de Natal, panetones, biscoitos decorados e kits de Dia das Mães, conforme a época.</p>
-            <a class="link-seta" href="#pedido" data-tipo="Cestas e datas especiais">Encomendar cesta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link-seta" href="#pedido" data-tipo="Cesta de presente">Encomendar cesta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
       </div>
 
       <ol class="passos" aria-label="Como funciona a encomenda">
         <li><strong>Escolha</strong><span>Torta, salgados ou cesta, a data e quantas pessoas.</span></li>
-        <li><strong>Mande pelo WhatsApp</strong><span>A mensagem sai pronta para <span class="sem-quebra">(51) 98209-1084</span>.</span></li>
-        <li><strong>Retire no balcão</strong><span>Prazo e valor a gente confirma na conversa.</span></li>
+        <li><strong>Envie pelo WhatsApp</strong><span>A mensagem sai pronta para <span class="sem-quebra">(51) 98209-1084</span>.</span></li>
+        <li><strong>Retire no balcão</strong><span>Confirmamos prazo e valor na conversa.</span></li>
       </ol>
 
       <div class="pedido" id="pedido" data-sem-barra>
@@ -284,30 +284,49 @@
           <p>Panetones e cestas de Natal já estão no balcão.</p>
         </div>
         <form class="form" action="https://wa.me/5551982091084" method="get" target="_blank" rel="noopener" novalidate data-whatsapp>
-          <h3>Monte o seu pedido</h3>
+          <h3>Monte a sua encomenda</h3>
           <p>A mensagem abre pronta no WhatsApp da padaria.</p>
-          <input type="hidden" name="text" value="Olá! Gostaria de fazer uma encomenda.">
+          <input type="hidden" name="text" value="Olá! Gostaria de fazer uma encomenda. (enviado pelo site)">
+          <fieldset class="campo opcoes" id="f-tipo" aria-describedby="f-tipo-erro">
+            <legend>O que deseja encomendar <span>(marque quantas opções quiser)</span></legend>
+            <p class="opcoes__grupo">Bolos e tortas</p>
+            <div class="opcoes__lista">
+              <label class="opcao"><input type="checkbox" value="Bolo"><span>Bolo</span></label>
+              <label class="opcao"><input type="checkbox" value="Torta doce"><span>Torta doce</span></label>
+              <label class="opcao"><input type="checkbox" value="Torta fria"><span>Torta fria</span></label>
+            </div>
+            <p class="opcoes__grupo">Salgados</p>
+            <div class="opcoes__lista">
+              <label class="opcao"><input type="checkbox" value="Salgadinhos para festa"><span>Salgadinhos para festa</span></label>
+              <label class="opcao"><input type="checkbox" value="Doguinhos, pastéis e mini hambúrgueres"><span>Doguinhos, pastéis e mini hambúrgueres</span></label>
+              <label class="opcao"><input type="checkbox" value="Coffee break para empresa"><span>Coffee break para empresa</span></label>
+            </div>
+            <p class="opcoes__grupo">Doces e pães</p>
+            <div class="opcoes__lista">
+              <label class="opcao"><input type="checkbox" value="Sonhos e torteletes"><span>Sonhos e torteletes</span></label>
+              <label class="opcao"><input type="checkbox" value="Cucas e pães"><span>Cucas e pães</span></label>
+            </div>
+            <p class="opcoes__grupo">Presentes e datas</p>
+            <div class="opcoes__lista">
+              <label class="opcao"><input type="checkbox" value="Cesta de presente"><span>Cesta de presente</span></label>
+              <label class="opcao"><input type="checkbox" value="Panetone ou cesta de Natal"><span>Panetone ou cesta de Natal</span></label>
+              <label class="opcao"><input type="checkbox" value="Biscoitos decorados"><span>Biscoitos decorados</span></label>
+            </div>
+            <div class="opcoes__lista opcoes__lista--outro"><label class="opcao"><input type="checkbox" value="Outro pedido"><span>Outro pedido</span></label></div>
+            <p class="campo__erro" id="f-tipo-erro" hidden>Por favor, marque ao menos uma opção.</p>
+          </fieldset>
           <div class="form__linha">
-            <div class="campo"><label for="f-tipo">O que você quer</label>
-              <select id="f-tipo" required aria-describedby="f-tipo-erro">
-                <option value="">Escolha</option>
-                <option>Tortas e bolos</option>
-                <option>Salgados e coffee break</option>
-                <option>Cestas e datas especiais</option>
-                <option>Outro pedido</option>
-              </select>
-              <p class="campo__erro" id="f-tipo-erro" hidden>Escolha o tipo de encomenda.</p></div>
-            <div class="campo"><label for="f-data">Para quando</label>
+            <div class="campo"><label for="f-data">Para qual data</label>
               <input id="f-data" type="date" required aria-describedby="f-data-erro">
-              <p class="campo__erro" id="f-data-erro" hidden>Escolha no calendário uma data de hoje em diante.</p></div>
+              <p class="campo__erro" id="f-data-erro" hidden>Por favor, escolha no calendário uma data disponível.</p></div>
           </div>
           <div class="form__linha">
-            <div class="campo"><label for="f-pessoas">Quantas pessoas</label>
+            <div class="campo"><label for="f-pessoas">Para quantas pessoas</label>
               <input id="f-pessoas" type="text" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,3}" maxlength="4" aria-describedby="f-pessoas-erro">
-              <p class="campo__erro" id="f-pessoas-erro" hidden>Escreva só o número de pessoas, de 1 a 9999.</p></div>
+              <p class="campo__erro" id="f-pessoas-erro" hidden>Por favor, informe apenas o número de pessoas, de 1 a 9999.</p></div>
             <div class="campo"><label for="f-nome">Seu nome</label>
               <input id="f-nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="f-nome-erro">
-              <p class="campo__erro" id="f-nome-erro" hidden>Escreva o nome para a encomenda.</p></div>
+              <p class="campo__erro" id="f-nome-erro" hidden>Por favor, informe o nome para a encomenda.</p></div>
           </div>
           <div class="campo"><label for="f-obs">Detalhes <span style="font-weight:400">(opcional)</span></label>
             <textarea id="f-obs" rows="3" maxlength="500" placeholder="Sabor, tamanho, horário de retirada"></textarea></div>
@@ -315,6 +334,7 @@
             <button class="btn btn--ouro" type="submit">Enviar pelo WhatsApp <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <small>Seus dados não ficam salvos no site.</small>
           </div>
+          <p class="form__conversa">Prefere conversar? <a href="https://wa.me/5551982091084?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" data-evento="clique-whatsapp">Fale com a padaria pelo WhatsApp</a></p>
           <p class="visualmente-oculto" role="status" data-form-status></p>
         </form>
       </div>

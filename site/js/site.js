@@ -128,23 +128,40 @@
   /* --- formulário → WhatsApp --- */
   var form = $('form[data-whatsapp]');
   if (form) {
-    var campos = Array.prototype.slice.call(form.querySelectorAll('input:not([type=hidden]), select, textarea'));
+    var campos = Array.prototype.slice.call(form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select, textarea'));
     var statusForm = $('[data-form-status]', form);
-    // calendário: não deixa escolher dia que já passou (data de hoje no fuso de Porto Alegre)
+    // calendário: não deixa escolher dia que já passou nem o próprio dia depois que a padaria fecha
+    // (hora de Porto Alegre, recalculada a cada conferência: a página pode ficar aberta)
     var campoData = document.getElementById('f-data');
-    try {
-      campoData.min = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
-    } catch (e) {}
+    var hojeIso = '', jaFechou = false;
+    var atualizarPrazo = function () {
+      try {
+        var q = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+          .formatToParts(new Date()).forEach(function (x) { q[x.type] = x.value; });
+        hojeIso = q.year + '-' + q.month + '-' + q.day;
+        jaFechou = Number(q.hour) * 60 + Number(q.minute) >= 19 * 60 + 30;
+        var primeiro = new Date(Date.UTC(Number(q.year), Number(q.month) - 1, Number(q.day) + (jaFechou ? 1 : 0)));
+        campoData.min = primeiro.toISOString().slice(0, 10);
+      } catch (e) {}
+    };
+    atualizarPrazo();
+    campoData.addEventListener('focus', atualizarPrazo);
     // domingos e feriados a padaria fecha: o calendário nativo não desativa esses dias, então a validação recusa
     var erroData = document.getElementById('f-data-erro');
     var textoErroData = erroData ? erroData.textContent : '';
     var conferirDiaFechado = function () {
-      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(campoData.value);
+      atualizarPrazo();
+      var valor = campoData.value;
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
       var fechado = m && ehFechado(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
-      // alguns navegadores não aplicam o "min" do campo: a data passada é conferida aqui também
-      var passada = m && campoData.min && campoData.value < campoData.min;
-      campoData.setCustomValidity(passada ? 'passada' : fechado ? 'fechado' : '');
-      if (erroData) erroData.textContent = passada ? 'Essa data já passou. Escolha outro dia.' : fechado ? 'Aos domingos e feriados a padaria fica fechada. Escolha outro dia.' : textoErroData;
+      // alguns navegadores não aplicam o "min" do campo: o prazo é conferido aqui também
+      var aviso = !m ? '' :
+        valor < hojeIso ? 'Essa data já passou. Pode escolher outra, por favor?' :
+        fechado ? 'Aos domingos e feriados não abrimos. Pode escolher outra data, por favor?' :
+        valor === hojeIso && jaFechou ? 'Hoje a padaria já fechou. Pode escolher a partir de amanhã, por favor?' : '';
+      campoData.setCustomValidity(aviso ? 'indisponivel' : '');
+      if (erroData) erroData.textContent = aviso || textoErroData;
     };
     campoData.addEventListener('input', conferirDiaFechado);
     campoData.addEventListener('change', conferirDiaFechado);
@@ -172,24 +189,41 @@
         // atualiza o aviso só se ele já mostrava erros (sem anunciar a cada tecla)
         if (statusForm && statusForm.textContent && el.getAttribute('aria-invalid') !== 'true') {
           var n = form.querySelectorAll('[aria-invalid="true"]').length;
-          statusForm.textContent = n === 0 ? 'Campos corrigidos.' : n === 1 ? '1 campo para corrigir.' : n + ' campos para corrigir.';
+          statusForm.textContent = n === 0 ? 'Tudo certo com os campos.' : n === 1 ? '1 campo precisa de atenção.' : n + ' campos precisam de atenção.';
         }
       });
     });
+    // o que encomendar: pode marcar várias opções, e pelo menos uma é obrigatória
+    var grupoTipo = document.getElementById('f-tipo');
+    var erroTipo = document.getElementById('f-tipo-erro');
+    var caixas = Array.prototype.slice.call(grupoTipo.querySelectorAll('input[type=checkbox]'));
+    var marcadas = function () { return caixas.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); };
+    var verificarTipo = function () {
+      var ok = marcadas().length > 0;
+      if (ok) grupoTipo.removeAttribute('aria-invalid'); else grupoTipo.setAttribute('aria-invalid', 'true');
+      erroTipo.hidden = ok;
+      return ok;
+    };
+    grupoTipo.addEventListener('change', function () { if (grupoTipo.getAttribute('aria-invalid')) verificarTipo(); });
     form.addEventListener('submit', function (e) {
       conferirDiaFechado();
       var ruins = campos.filter(function (el) { return !verificar(el); });
+      if (!verificarTipo()) ruins.unshift(caixas[0]);
       if (ruins.length) {
         e.preventDefault();
-        if (statusForm) statusForm.textContent = ruins.length === 1 ? '1 campo para corrigir.' : ruins.length + ' campos para corrigir.';
+        if (statusForm) statusForm.textContent = ruins.length === 1 ? '1 campo precisa de atenção.' : ruins.length + ' campos precisam de atenção.';
         ruins[0].focus();
         return;
       }
       var v = function (id) { return document.getElementById(id).value.trim(); };
-      var linhas = ['Olá! Gostaria de fazer uma encomenda.', 'Pedido: ' + v('f-tipo'), 'Para quando: ' + dataPorExtenso(v('f-data'))];
-      if (v('f-pessoas')) linhas.push('Pessoas: ' + v('f-pessoas'));
-      linhas.push('Nome: ' + v('f-nome'));
-      if (v('f-obs')) linhas.push('Detalhes: ' + v('f-obs'));
+      // formatação do WhatsApp: *negrito*; um item por linha, porque há nomes com vírgula
+      var linhas = ['Olá! Gostaria de fazer uma encomenda.', '_Pedido enviado pelo site_', '', '*Pedido*'];
+      marcadas().forEach(function (item) { linhas.push('• ' + item); });
+      linhas.push('', '*Data:* ' + dataPorExtenso(v('f-data')));
+      if (v('f-pessoas')) linhas.push('*Pessoas:* ' + v('f-pessoas'));
+      linhas.push('*Nome:* ' + v('f-nome'));
+      if (v('f-obs')) linhas.push('', '*Detalhes:* ' + v('f-obs'));
+      linhas.push('', 'Aguardo a confirmação de prazo e valor. Desde já, agradeço!');
       // monta o link com encodeURIComponent (espaço vira %20, não "+") e abre numa aba nova (Q-11).
       // Sem JS, o formulário continua enviando a mensagem padrão pelo campo oculto.
       e.preventDefault();
@@ -201,9 +235,9 @@
     });
     document.querySelectorAll('a[data-tipo]').forEach(function (a) {
       a.addEventListener('click', function () {
-        var tipo = document.getElementById('f-tipo');
-        tipo.value = a.dataset.tipo;
-        tipo.dispatchEvent(new Event('change', { bubbles: true })); // limpa um erro antigo do tipo (Q-05)
+        // marca a opção do cartão sem desmarcar o que a pessoa já escolheu
+        caixas.forEach(function (c) { if (c.value === a.dataset.tipo) c.checked = true; });
+        if (grupoTipo.getAttribute('aria-invalid')) verificarTipo();
       });
     });
   }
